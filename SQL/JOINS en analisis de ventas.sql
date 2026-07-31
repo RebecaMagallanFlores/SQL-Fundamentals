@@ -6,12 +6,13 @@ c.nombre_cliente,
 p.nombre_producto,
 d.cantidad,
 d.precio_unitario,
-sum(d.cantidad*d.precio_unitario ) as total_orden
-from clase3.ordenes o 
+sum(d.cantidad*d.precio_unitario) as total_orden
+from clase3.ordenes o
 inner join clase3.clientes c on o.id_cliente= c.id_clientes 
 inner join clase3.detalles d on o.id_orden = d.id_orden
 inner join clase3.productos p on d.id_producto = p.id_producto
-group by o.id_orden;
+group by d.id_producto 
+order by d.cantidad desc ;
 ###Total de compras por clientes####
 select 
 c.nombre_cliente,
@@ -115,4 +116,44 @@ d.id_detalle
 from clase3.productos p 
 right join clase3.detalles d on d.id_producto = p.id_producto
 where d.id_detalle is null;
+
+
+##Mostrar todos los registros de productos y órdenes, incluso si no hay una coincidencia en detalles.
+select 
+p.nombre_producto,
+d.cantidad,
+d.precio_unitario,
+o.id_orden,
+c.nombre_cliente
+from clase3.productos p 
+full join clase3.detalles d on d.id_producto  = p.id_producto
+full join clase3.ordenes o on d.id_orden = o.id_orden
+full join clase3.clientes c on o.id_cliente = c.id_clientes 
+## Integrando left join y right join para semejar un full join en my SQL
+select 
+p.nombre_producto,
+d.cantidad,
+d.precio_unitario,
+o.id_orden,
+c.nombre_cliente
+from clase3.productos p 
+left join clase3.detalles d on d.id_producto  = p.id_producto
+left join clase3.ordenes o on d.id_orden = o.id_orden
+left join clase3.clientes c on o.id_cliente = c.id_clientes 
+
+union
+
+select 
+p.nombre_producto,
+d.cantidad,
+d.precio_unitario,
+o.id_orden,
+c.nombre_cliente
+from clase3.productos p 
+right join clase3.detalles d on d.id_producto  = p.id_producto
+right join clase3.ordenes o on d.id_orden = o.id_orden
+right join clase3.clientes c on o.id_cliente = c.id_clientes;
+
+
+
 
