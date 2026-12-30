@@ -92,13 +92,13 @@ o.id_orden,
 c.nombre_cliente,
 o.total
 from clase3.clientes c 
-right join clase3.ordenes o on c.id_clientes= o.id_orden;
+right join clase3.ordenes o on c.id_clientes= o.id_cliente;
 
 ### Ordenes sin cliente asociados
 select 
 o.id_orden
 from clase3.clientes c 
-right join clase3.ordenes o on c.id_clientes= o.id_orden
+right join clase3.ordenes o on c.id_clientes= o.id_cliente
 where c.id_clientes is null;
 
 ####Todos los detalles con su producto
